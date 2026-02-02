@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sujnan | Portfolio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* One Full View Height Sections */
+        .section-padding, .hero-section { 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            padding-top: 80px; /* Accounts for navbar */
+            padding-bottom: 40px;
+        }
+        
+        /* Enable Scroll Snapping (Optional, highly recommended for this style) */
+        html { 
+            scroll-behavior: smooth; 
+            scroll-snap-type: y proximity; 
+        }
+        section, header { 
+            scroll-snap-align: start; 
+        }
+
+        /* Fix for sticky navbar covering section content */
+        section { scroll-margin-top: 0px; }
+        .skill-card { transition: transform 0.3s, border-color 0.3s; border: 1px solid #e9ecef; }
+        .skill-card:hover { transform: translateY(-5px); border-color: #f97316; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        
+        .timeline-item { border-left: 2px solid #fed7aa; padding-left: 25px; position: relative; margin-bottom: 40px; }
+        .timeline-item::before { content: ""; position: absolute; left: -9px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #f97316; }
+        
+        .text-orange { color: #f97316; }
+        .btn-orange { background-color: #f97316; color: white; border: none; padding: 10px 25px; font-weight: 600; }
+        .btn-orange:hover { background-color: #ea580c; color: white; transform: translateY(-1px); }
+        
+        .bg-orange-light { background-color: #fff7ed; }
+        .nav-link { margin-right: 15px; }
+        .nav-link:hover { color: #f97316 !important; }
+        .navbar-brand span { font-weight: 800; }
+        
+        .profile-img-hero { 
+            max-width: 80%; 
+            border: 10px solid #fff; 
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 991px) {
+            .section-padding, .hero-section { min-height: auto; padding-top: 100px; padding-bottom: 60px; }
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar-main">
+
+    <!-- Navbar -->
+    <nav id="navbar-main" class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">SUJNAN<span class="text-orange">.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 ps-lg-5 ps-md-4">
+                    <h1 class="display-3 fw-bold mb-4">Hi, I'm Sujnan</h1>
+                    <p class="lead text-muted mb-5">A passionate <span class="text-orange fw-semibold">Backend Pipeline Developer</span> specializing in AI integration and scalable architecture.</p>
+                    <a href="#contact" class="btn btn-orange btn-lg px-4 py-2">Work With Me</a>
+                </div>
+                <div class="col-lg-5 text-center mt-5 mt-lg-0">
+                    <img src="profile.jpg" alt="Profile" class="img-fluid rounded-4 shadow-lg profile-img-hero">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-orange-light">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5">About Me</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="fs-5 text-secondary px-md-4">I am a backend-focused developer with a drive for building efficient data pipelines and integrating Generative AI into modern applications. Currently a Software Trainee Engineer at Pacewisdom, I focus on creating robust, scalable backend systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Technical Skills</h2>
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-6 col-md-3">
+                    <div class="skill-card p-4 rounded-3 h-100">
+                        <i class="fab fa-python fa-3x text-orange mb-3"></i>
+                        <h5 class="fw-bold">Python</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="skill-card p-4 rounded-3 h-100">
+                        <i class="fas fa-leaf fa-3x text-orange mb-3"></i>
+                        <h5 class="fw-bold">MongoDB</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="skill-card p-4 rounded-3 h-100">
+                        <i class="fas fa-microchip fa-3x text-orange mb-3"></i>
+                        <h5 class="fw-bold">Generative AI</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="skill-card p-4 rounded-3 h-100">
+                        <i class="fas fa-server fa-3x text-orange mb-3"></i>
+                        <h5 class="fw-bold">FastAPI & Flask</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-padding bg-orange-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Experience</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="timeline-item">
+                        <span class="text-orange fw-bold">Present</span>
+                        <h4 class="fw-bold">Software Trainee Engineer</h4>
+                        <p class="text-muted fw-semibold">Pacewisdom Solutions</p>
+                        <p>Undergoing rigorous training and working on enterprise-grade software development and backend systems.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="text-orange fw-bold">Previous</span>
+                        <h4 class="fw-bold">Full Stack Developer Intern</h4>
+                        <p class="text-muted fw-semibold">Wowr</p>
+                        <p>Developed and deployed production-ready applications featuring advanced AI integration and seamless user experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Let's Connect</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <form id="contactForm" class="p-4 bg-white border rounded-4 shadow-sm">
+                        <div class="mb-3">
+                            <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-4">
+                            <textarea id="message" class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-orange w-100 py-2">Send Message</button>
+                    </form>
+                    <div class="d-flex justify-content-center gap-4 mt-5">
+                        <a href="#" class="text-secondary fs-3"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-secondary fs-3"><i class="fab fa-github"></i></a>
+                        <a href="#" class="text-secondary fs-3"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center border-top">
+        <p class="text-muted small mb-0">&copy; 2026 Sujnan. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Contact Form Submission Handling
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.textContent = 'Sending...';
+                    submitBtn.disabled = true;
+                    // Simulate submission
+                    setTimeout(() => {
+                        alert('Thank you! Your message has been sent successfully.');
+                        contactForm.reset();
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
